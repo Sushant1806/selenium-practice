@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selenium Practice Site</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,Segoe UI,sans-serif;background:#f3f5f9;color:#1d2433}
+header{background:#14324f;color:#fff;padding:18px 24px}
+header h1{margin:0;font-size:22px}
+nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #d8dee9;padding:8px 24px;display:flex;flex-wrap:wrap;gap:6px 14px}
+nav a{color:#14507f;text-decoration:none}
+main{max-width:980px;margin:auto;padding:16px}
+section{background:#fff;border:1px solid #d8dee9;border-radius:10px;padding:18px;margin-bottom:18px;scroll-margin-top:90px}
+h2{margin:0 0 4px;font-size:18px}
+h3{font-size:15px;margin:16px 0 6px}
+.task{background:#fff8e1;border-left:4px solid #e0a100;padding:8px 12px;margin:8px 0 12px}
+input,select,textarea,button{font:inherit;padding:6px 10px;border:1px solid #aab4c5;border-radius:6px;margin:3px 0}
+input[type=radio],input[type=checkbox]{margin-right:4px}
+button{background:#14507f;color:#fff;border-color:#14507f;cursor:pointer}
+button:disabled{background:#aab4c5;border-color:#aab4c5;cursor:not-allowed}
+label{margin-right:12px}
+.result{display:block;margin-top:6px;color:#0a6b3b;font-weight:600;min-height:1.5em}
+.box{display:inline-block;border:2px dashed #8a97ad;border-radius:8px;padding:14px;min-width:150px;min-height:70px;text-align:center;vertical-align:top;margin:4px;user-select:none}
+#draggable{background:#14507f;color:#fff;cursor:grab;touch-action:none;position:relative;z-index:5}
+.menu{display:inline-block;position:relative}
+.menu ul{display:none;position:absolute;left:0;top:100%;background:#fff;border:1px solid #aab4c5;list-style:none;margin:0;padding:4px 0;min-width:170px;z-index:10}
+.menu:hover>ul{display:block}
+.menu li{padding:5px 12px;cursor:pointer}
+.menu li:hover{background:#e8eef7}
+#context-menu,#custom-options,#suggestions{display:none;background:#fff;border:1px solid #aab4c5;list-style:none;padding:4px 0;margin:0;width:200px}
+#context-menu{position:fixed;z-index:30}
+#context-menu li,#custom-options li,#suggestions li,#multi-list li{padding:5px 12px;cursor:pointer}
+#multi-list{list-style:none;padding:0;width:200px;border:1px solid #aab4c5;user-select:none}
+#multi-list li.selected{background:#14507f;color:#fff}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #c7cfdc;padding:6px 8px;text-align:left}
+th{background:#e8eef7;cursor:pointer}
+iframe{width:100%;height:190px;border:1px solid #aab4c5}
+#modal{display:none;position:fixed;inset:0;background:#0008;z-index:40;align-items:center;justify-content:center}
+#modal>div{background:#fff;padding:24px;border-radius:10px}
+#scroll-box{height:130px;overflow:auto;border:1px solid #aab4c5;padding:0 10px}
+.spinner{display:none;width:28px;height:28px;border:4px solid #ccd;border-top-color:#14507f;border-radius:50%;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="popup-page" hidden style="padding:30px">
+  <h1 id="popup-heading">This is the child window</h1>
+  <input id="popup-input" placeholder="Type in child window">
+  <button id="popup-close" onclick="window.close()">Close window</button>
+</div>
+
+<div id="app">
+<header><h1>Selenium Practice Site</h1><div>Each yellow box is an exercise. Verify your result using the green text.</div></header>
+<nav>
+<a href="#login">Login</a><a href="#form">Form</a><a href="#select">Select</a><a href="#actions">Actions</a><a href="#alerts">Alerts</a><a href="#windows">Windows</a><a href="#frames">Frames</a><a href="#waits">Waits</a><a href="#table">Web Table</a><a href="#files">Files</a><a href="#advanced">Advanced</a>
+</nav>
+<main>
+
+<section id="login"><h2>1. Login (locators and assertions)</h2>
+<div class="task">Test valid, invalid and blank logins. Valid user: <b>admin</b> / <b>admin123</b>. Use TestNG DataProvider.</div>
+<form id="login-form" novalidate>
+<input id="username" name="username" placeholder="Username">
+<input id="password" name="password" type="password" placeholder="Password">
+<button id="login-btn" class="btn primary" type="submit">Login</button>
+</form><span class="result" id="login-msg"></span></section>
+
+<section id="form"><h2>2. Form elements</h2>
+<div class="task">Use sendKeys, clear, click, isSelected, isEnabled, isDisplayed, getAttribute.</div>
+<form id="reg-form">
+<input id="fullname" name="fullname" placeholder="Full name">
+<input id="email" name="email" type="email" placeholder="Email"><br>
+<textarea id="address" rows="3" cols="40" placeholder="Address"></textarea><br>
+Gender:
+<label><input type="radio" name="gender" value="male">Male</label>
+<label><input type="radio" name="gender" value="female">Female</label>
+<label><input type="radio" name="gender" value="other" disabled>Other (disabled)</label><br>
+Skills:
+<label><input type="checkbox" name="skill" value="java">Java</label>
+<label><input type="checkbox" name="skill" value="selenium">Selenium</label>
+<label><input type="checkbox" name="skill" value="sql">SQL</label>
+<label><input type="checkbox" name="skill" value="testng">TestNG</label><br>
+Date: <input type="date" id="dob"> <input id="readonly" value="Read only field" readonly> <input id="disabled" value="Disabled field" disabled><br>
+<button id="submit-btn" type="submit">Submit</button> <button type="reset">Reset</button>
+</form><span class="result" id="form-msg"></span></section>
+
+<section id="select"><h2>3. Select class and dropdowns</h2>
+<div class="task">Use selectByVisibleText, selectByValue, selectByIndex, getOptions, getFirstSelectedOption, isMultiple, getAllSelectedOptions, deselectByValue, deselectAll.</div>
+<h3>Single select</h3>
+<select id="country"><option value="">-- Select country --</option><option value="in">India</option><option value="us">United States</option><option value="uk">United Kingdom</option><option value="jp">Japan</option><option value="au">Australia</option></select>
+<span class="result" id="country-msg"></span>
+<h3>Dependent dropdown (choose a country first)</h3>
+<select id="city"><option value="">-- Select city --</option></select>
+<h3>Multi select</h3>
+<select id="tools" multiple size="6"><optgroup label="Automation"><option value="selenium">Selenium</option><option value="appium">Appium</option><option value="playwright">Playwright</option></optgroup><optgroup label="Other"><option value="jira">Jira</option><option value="postman">Postman</option><option value="jmeter" disabled>JMeter (disabled)</option></optgroup></select>
+<span class="result" id="tools-msg"></span>
+<h3>Custom dropdown (Select class will NOT work here)</h3>
+<button type="button" id="custom-dropdown">Choose a browser ▾</button>
+<ul id="custom-options"><li>Chrome</li><li>Firefox</li><li>Edge</li><li>Safari</li></ul>
+<span class="result" id="custom-msg"></span>
+<h3>Auto-suggestion</h3>
+<input id="autocomplete" placeholder="Type a fruit" autocomplete="off"><ul id="suggestions"></ul></section>
+
+<section id="actions"><h2>4. Actions class</h2>
+<div class="task">Use click, doubleClick, contextClick, moveToElement, clickAndHold, release, dragAndDrop, dragAndDropBy, keyDown, keyUp, sendKeys.</div>
+<h3>Click, double click, right click</h3>
+<button id="single-click">Click me</button> <button id="double-click">Double click me</button> <button id="right-click">Right click me</button>
+<ul id="context-menu"><li>Edit</li><li>Copy</li><li>Delete</li></ul>
+<span class="result" id="click-msg"></span>
+<h3>Mouse hover (nested menu)</h3>
+<div class="menu"><button id="menu-main">Products ▾</button><ul>
+<li>Books</li><li class="menu" id="menu-electronics">Electronics ▸<ul style="left:100%;top:0"><li id="menu-mobile">Mobile</li><li id="menu-laptop">Laptop</li></ul></li></ul></div>
+<span title="This is a tooltip text" id="tooltip" style="margin-left:30px;text-decoration:underline dotted">Hover for tooltip</span>
+<span class="result" id="menu-msg"></span>
+<h3>Drag and drop</h3>
+<div class="box" id="draggable">Drag me</div>
+<div class="box" id="droppable">Drop here</div>
+<span class="result" id="drag-msg"></span>
+<h3>Click and hold (2 seconds)</h3>
+<button id="hold">Hold me</button><span class="result" id="hold-msg"></span>
+<h3>Slider (dragAndDropBy or arrow keys)</h3>
+<input type="range" id="slider" min="0" max="100" value="20" style="width:300px"><span class="result" id="slider-msg">Value: 20</span>
+<h3>Keyboard</h3>
+<input id="key-input" placeholder="Press keys here"> <input id="key-copy" placeholder="Paste here (Ctrl+V)">
+<span class="result" id="key-msg"></span>
+<h3>Ctrl / Shift click to select many</h3>
+<ul id="multi-list"><li>Item 1</li><li>Item 2</li><li>Item 3</li><li>Item 4</li><li>Item 5</li></ul>
+<span class="result" id="multi-msg"></span></section>
+
+<section id="alerts"><h2>5. Alerts and modal</h2>
+<div class="task">Use driver.switchTo().alert(): accept, dismiss, getText, sendKeys. The modal is HTML, not an alert.</div>
+<button id="alert-btn">Simple alert</button> <button id="confirm-btn">Confirm</button> <button id="prompt-btn">Prompt</button> <button id="modal-btn">Open modal</button>
+<span class="result" id="alert-msg"></span>
+<div id="modal"><div><p>This is an HTML modal.</p><button id="modal-close">Close</button></div></div></section>
+
+<section id="windows"><h2>6. Windows and tabs</h2>
+<div class="task">Use getWindowHandle, getWindowHandles, switchTo().window, close, quit.</div>
+<button id="new-tab">Open new tab</button> <button id="new-window">Open new window</button>
+<a id="link-tab" href="#popup" target="_blank">Open via link</a></section>
+
+<section id="frames"><h2>7. Frames</h2>
+<div class="task">Switch by id, name, index and WebElement. Enter the nested frame, then use parentFrame and defaultContent.</div>
+<iframe id="outer-frame" name="outerFrame"></iframe></section>
+
+<section id="waits"><h2>8. Waits</h2>
+<div class="task">Use WebDriverWait and ExpectedConditions. Do not use Thread.sleep.</div>
+<button id="show-delayed">Show element after 5s</button> <button id="hide-loader">Start loader (4s)</button> <button id="enable-btn">Enable button after 3s</button> <button id="change-text">Change text after 3s</button><br>
+<div class="spinner" id="loader"></div>
+<p id="delayed" hidden>I am visible now</p>
+<button id="target-btn" disabled>Target button</button>
+<p id="status-text">Waiting</p></section>
+
+<section id="table"><h2>9. Web table</h2>
+<div class="task">Print all rows, find a salary by name, verify sorting (click a header), visit every page, tick a row by name using XPath axes.</div>
+<input id="search" placeholder="Search name or city">
+<table id="emp-table"><thead><tr><td>Select</td><th data-k="0">ID</th><th data-k="1">Name</th><th data-k="2">City</th><th data-k="3">Salary</th></tr></thead><tbody></tbody></table>
+<div id="pager"></div><span class="result" id="table-msg"></span></section>
+
+<section id="files"><h2>10. File upload and download</h2>
+<div class="task">Upload with sendKeys(filePath). For download, set the Chrome download folder and check the file exists.</div>
+<input type="file" id="upload" multiple><span class="result" id="upload-msg"></span>
+<a id="download" download="sample.txt" href="data:text/plain,Selenium%20practice%20file">Download sample.txt</a></section>
+
+<section id="advanced"><h2>11. Advanced</h2>
+<div class="task">Dynamic ids, stale element, shadow DOM, JavascriptExecutor, scrolling, broken links and images, screenshots.</div>
+<h3>Dynamic id (changes on every reload)</h3><button class="dynamic">Dynamic button</button>
+<h3>Stale element</h3><div id="stale-area"><button id="stale-btn">Refresh me</button></div><span class="result" id="stale-msg"></span>
+<h3>Shadow DOM</h3><div id="shadow-host"></div>
+<h3>Hidden element (click with JavascriptExecutor)</h3><button id="hidden-btn" style="display:none">Hidden</button><span class="result" id="hidden-msg"></span>
+<h3>Links and images</h3><a href="https://example.com">Valid link</a> | <a href="https://example.com/missing-page-404">Broken link</a> | <a href="#">Empty link</a><br><img id="broken-img" src="missing.png" alt="Broken image">
+<h3>Scroll inside box</h3><div id="scroll-box"></div><span class="result" id="scroll-msg"></span></section>
+</main></div>
+
+<script>
+const $=id=>document.getElementById(id), say=(id,t)=>$(id).textContent=t;
+if(location.hash==='#popup'){$('popup-page').hidden=false;$('app').remove();document.title='Child Window'}
+else{
+$('login-form').onsubmit=e=>{e.preventDefault();const u=$('username').value,p=$('password').value;
+ say('login-msg',!u||!p?'Username and password are required':u==='admin'&&p==='admin123'?'Login successful':'Invalid credentials')};
+$('reg-form').onsubmit=e=>{e.preventDefault();const g=document.querySelector('[name=gender]:checked');
+ const s=[...document.querySelectorAll('[name=skill]:checked')].map(x=>x.value);
+ say('form-msg',$('fullname').value?`Submitted: ${$('fullname').value}, ${g?g.value:'no gender'}, [${s.join(', ')}]`:'Full name is required')};
+$('reg-form').onreset=()=>say('form-msg','');
+
+const cities={in:['Mumbai','Pune','Kolhapur'],us:['New York','Chicago'],uk:['London','Leeds'],jp:['Tokyo','Osaka'],au:['Sydney','Perth']};
+$('country').onchange=e=>{const v=e.target.value;say('country-msg',v?'Selected: '+e.target.selectedOptions[0].text:'');
+ $('city').length=1;(cities[v]||[]).forEach(c=>$('city').add(new Option(c,c)))};
+$('tools').onchange=e=>say('tools-msg','Selected: '+[...e.target.selectedOptions].map(o=>o.text).join(', '));
+$('custom-dropdown').onclick=()=>$('custom-options').style.display='block';
+$('custom-options').onclick=e=>{if(e.target.tagName==='LI'){say('custom-msg','Browser: '+e.target.textContent);$('custom-options').style.display='none'}};
+const fruits=['Apple','Apricot','Banana','Blueberry','Mango','Melon','Orange','Papaya','Pineapple'];
+$('autocomplete').oninput=e=>{const v=e.target.value.toLowerCase(),m=v?fruits.filter(f=>f.toLowerCase().includes(v)):[];
+ $('suggestions').innerHTML=m.map(f=>`<li>${f}</li>`).join('');$('suggestions').style.display=m.length?'block':'none'};
+$('suggestions').onclick=e=>{$('autocomplete').value=e.target.textContent;$('suggestions').style.display='none'};
+
+$('single-click').onclick=()=>say('click-msg','Single click done');
+$('double-click').ondblclick=()=>say('click-msg','Double click done');
+$('right-click').oncontextmenu=e=>{e.preventDefault();const m=$('context-menu');m.style.display='block';m.style.left=e.clientX+'px';m.style.top=e.clientY+'px'};
+$('context-menu').onclick=e=>say('click-msg','Context option: '+e.target.textContent);
+document.addEventListener('click',()=>$('context-menu').style.display='none');
+['menu-mobile','menu-laptop'].forEach(i=>$(i).onclick=()=>say('menu-msg','Menu clicked: '+$(i).textContent));
+
+const d=$('draggable');let start=null,off={x:0,y:0};
+d.onpointerdown=e=>{start={x:e.clientX-off.x,y:e.clientY-off.y};d.setPointerCapture(e.pointerId)};
+d.onpointermove=e=>{if(!start)return;off={x:e.clientX-start.x,y:e.clientY-start.y};d.style.transform=`translate(${off.x}px,${off.y}px)`};
+d.onpointerup=e=>{start=null;const r=$('droppable').getBoundingClientRect();
+ const inside=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
+ if(inside){$('droppable').textContent='Dropped!';say('drag-msg','Drop successful')}else say('drag-msg','Moved, not on target')};
+
+let t;$('hold').onmousedown=()=>{say('hold-msg','Holding...');t=setTimeout(()=>say('hold-msg','Held for 2 seconds'),2000)};
+$('hold').onmouseup=()=>{clearTimeout(t);if($('hold-msg').textContent==='Holding...')say('hold-msg','Released too early')};
+$('slider').oninput=e=>say('slider-msg','Value: '+e.target.value);
+$('key-input').onkeydown=e=>say('key-msg',`Key: ${e.key}${e.ctrlKey?' + Ctrl':''}${e.shiftKey?' + Shift':''}`);
+
+const items=[...document.querySelectorAll('#multi-list li')];let last=0;
+items.forEach((li,i)=>li.onclick=e=>{
+ if(e.shiftKey){items.forEach((x,j)=>x.classList.toggle('selected',j>=Math.min(i,last)&&j<=Math.max(i,last)))}
+ else{if(!e.ctrlKey&&!e.metaKey)items.forEach(x=>x.classList.remove('selected'));li.classList.toggle('selected');last=i}
+ say('multi-msg','Selected count: '+document.querySelectorAll('#multi-list .selected').length)});
+
+$('alert-btn').onclick=()=>{alert('This is a simple alert');say('alert-msg','Alert accepted')};
+$('confirm-btn').onclick=()=>say('alert-msg',confirm('Do you want to continue?')?'You pressed OK':'You pressed Cancel');
+$('prompt-btn').onclick=()=>{const n=prompt('Enter your name');say('alert-msg',n===null?'Prompt cancelled':'Hello '+n)};
+$('modal-btn').onclick=()=>$('modal').style.display='flex';
+$('modal-close').onclick=()=>$('modal').style.display='none';
+
+const url=location.href.split('#')[0]+'#popup';
+$('new-tab').onclick=()=>window.open(url,'_blank');
+$('new-window').onclick=()=>window.open(url,'_blank','width=500,height=350');
+
+const inner="<p>Inner frame</p><input id='inner-input' placeholder='Inner input'>";
+$('outer-frame').srcdoc=`<p>Outer frame</p><input id="outer-input" placeholder="Outer input"><br><iframe id="inner-frame" name="innerFrame" srcdoc="${inner}" style="width:90%;height:90px"></iframe>`;
+
+$('show-delayed').onclick=()=>setTimeout(()=>$('delayed').hidden=false,5000);
+$('hide-loader').onclick=()=>{$('loader').style.display='block';setTimeout(()=>$('loader').style.display='none',4000)};
+$('enable-btn').onclick=()=>setTimeout(()=>$('target-btn').disabled=false,3000);
+$('change-text').onclick=()=>setTimeout(()=>say('status-text','Completed'),3000);
+
+const names=['Amit','Priya','Rahul','Sneha','Vikas','Neha','Rohan','Pooja','Kiran','Meera','Suresh','Anita'];
+const places=['Pune','Mumbai','Kolhapur','Hyderabad'];
+const rows=names.map((n,i)=>[101+i,n,places[i%4],30000+((i*7)%12)*2500]);
+let page=1,key=0,asc=true;const ticked=new Set();
+function draw(){const q=$('search').value.toLowerCase();
+ const list=rows.filter(r=>(r[1]+' '+r[2]).toLowerCase().includes(q)).sort((a,b)=>(a[key]>b[key]?1:a[key]<b[key]?-1:0)*(asc?1:-1));
+ const pages=Math.max(1,Math.ceil(list.length/5));page=Math.min(page,pages);
+ document.querySelector('#emp-table tbody').innerHTML=list.slice((page-1)*5,page*5).map(r=>`<tr><td><input type="checkbox" value="${r[0]}" ${ticked.has(''+r[0])?'checked':''}></td>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+ $('pager').innerHTML=Array.from({length:pages},(_,i)=>`<button class="page" ${i+1===page?'disabled':''}>${i+1}</button> `).join('')}
+$('search').oninput=()=>{page=1;draw()};
+$('pager').onclick=e=>{if(e.target.matches('button')){page=+e.target.textContent;draw()}};
+document.querySelectorAll('#emp-table th').forEach(th=>th.onclick=()=>{const k=+th.dataset.k;asc=k===key?!asc:true;key=k;draw()});
+$('emp-table').onchange=e=>{e.target.checked?ticked.add(e.target.value):ticked.delete(e.target.value);say('table-msg','Rows selected: '+ticked.size)};
+draw();
+
+$('upload').onchange=e=>say('upload-msg','Uploaded: '+[...e.target.files].map(f=>f.name).join(', '));
+document.querySelector('.dynamic').id='btn_'+Math.floor(Math.random()*100000);
+$('stale-area').onclick=()=>{$('stale-area').innerHTML='<button id="stale-btn">Refresh me</button>';say('stale-msg','Button was re-created')};
+$('shadow-host').attachShadow({mode:'open'}).innerHTML='<input id="shadow-input" placeholder="Inside shadow DOM">';
+$('hidden-btn').onclick=()=>say('hidden-msg','Hidden button clicked');
+const sb=$('scroll-box');sb.innerHTML=Array.from({length:30},(_,i)=>`<p>Line ${i+1}</p>`).join('');
+sb.onscroll=()=>{if(sb.scrollTop+sb.clientHeight>=sb.scrollHeight-2)say('scroll-msg','Reached the bottom')};
+}
+</script>
+</body>
+</html>
